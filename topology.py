@@ -1,29 +1,26 @@
 #!/usr/bin/env python3
 """
-Mininet Topology  (Phase 2 - Challenge 1)
+Mininet Topology  (Phase 2 - Challenge 3)
 -----------------------------------------
 Builds the network topology for the CDN project and launches every service
 (origin, edges, controller). A Mininet CLI is opened at the end.
 
-CHANGES FOR PHASE 2 / CHALLENGE 1:
-  * A third edge (edge3, 10.0.0.4) was added. Test scenario 4 needs two
-    consecutive failures, so three edges are the minimum.
-  * The controller is started with --origin-host (it needs the origin to be
-    able to answer /file-info) and --health-timeout 3.
-  * start_services() takes edge_extra_args so a scenario can start one edge
-    with a test hook (e.g. --simulate-truncate-after).
+CHANGES FOR CHALLENGE 3:
+  * A third edge (edge3, 10.0.0.4) was added so that one edge can run with
+    coalescing OFF as the measurement baseline while another runs with it ON.
+  * start_services() takes edge_extra_args and origin_extra_args, so each
+    scenario can start the edges in different modes and make the origin slow.
 
 Usage (run as root):
     sudo python3 topology.py
 
 Inside the Mininet CLI:
-    client python3 /path/to/client.py --file large_file.bin \
-        --controller-host 10.0.0.10 --out /tmp/received.bin
-    link edge1 s1 down     -> simulate edge1 failure
-    link edge1 s1 up       -> bring it back
+    client python3 /path/to/load_client.py --controller-host 10.0.0.10 \
+        --edge edge1 --file A.txt --concurrency 20 --reset-metrics
 """
 
 import os
+import sys
 
 from mininet.topo import Topo
 from mininet.net import Mininet
@@ -34,6 +31,12 @@ from mininet.node import OVSController
 
 PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
 LOG_DIR = os.path.join(PROJECT_DIR, "logs")
+
+# Use the SAME interpreter that is running this script to start every service.
+# This matters when the project runs inside a virtualenv: `sudo python3 ...`
+# inside a Mininet host would otherwise fall back to the system interpreter,
+# which does not have flask/requests installed.
+PYTHON = sys.executable
 
 EDGES = {
     "edge1": "10.0.0.2",
@@ -68,8 +71,13 @@ class CDNTopo(Topo):
         self.addLink(client, switch, bw=20, delay='10ms')
 
 
-def start_services(net, edge_extra_args=None):
-    """Launch every component as a background process on its host."""
+def start_services(net, edge_extra_args=None, origin_extra_args=""):
+    """Launch every component as a background process on its host.
+
+    edge_extra_args   dict of edge name -> extra CLI arguments
+    origin_extra_args extra CLI arguments for the origin (challenge 3 uses
+                      --artificial-delay-ms to make origin fetches slow)
+    """
     edge_extra_args = edge_extra_args or {}
     os.makedirs(LOG_DIR, exist_ok=True)
 
@@ -78,24 +86,24 @@ def start_services(net, edge_extra_args=None):
 
     edge_list = " ".join(f"{name}:{ip}:8001" for name, ip in EDGES.items())
     controller.cmd(
-        f"python3 {PROJECT_DIR}/controller.py "
+        f"{PYTHON} {PROJECT_DIR}/controller.py "
         f"--udp-port 9000 --http-port 9001 "
-        f"--origin-host 10.0.0.1 --origin-port 8000 "
         f"--health-timeout 3 "
         f"--edges {edge_list} "
         f"> {LOG_DIR}/controller.log 2>&1 &"
     )
 
     origin.cmd(
-        f"python3 {PROJECT_DIR}/origin_server.py "
+        f"{PYTHON} {PROJECT_DIR}/origin_server.py "
         f"--port 8000 --files-dir {PROJECT_DIR}/origin_files "
+        f"{origin_extra_args} "
         f"> {LOG_DIR}/origin.log 2>&1 &"
     )
 
     for name, ip in EDGES.items():
         host = net.get(name)
         host.cmd(
-            f"python3 {PROJECT_DIR}/edge_server.py "
+            f"{PYTHON} {PROJECT_DIR}/edge_server.py "
             f"--name {name} --port 8001 --advertise-host {ip} "
             f"--origin-host 10.0.0.1 --origin-port 8000 "
             f"--controller-host 10.0.0.10 --controller-udp-port 9000 "
@@ -104,9 +112,9 @@ def start_services(net, edge_extra_args=None):
             f"> {LOG_DIR}/{name}.log 2>&1 &"
         )
 
+    print("[topology] Interpreter used for all services:", PYTHON)
     print("[topology] All services started. Logs are in:", LOG_DIR)
-    print("[topology] Wait ~5 seconds before sending client requests "
-          "(the origin generates large_file.bin on first start).")
+    print("[topology] Wait ~5 seconds before sending client requests.")
 
 
 def build_net():

@@ -1,27 +1,21 @@
 #!/usr/bin/env python3
 """
-Controller  (Phase 2 - Challenge 1)
+Controller  (Phase 2 - Challenge 3)
 -----------------------------------
 Central management component of the CDN:
   - Listens for UDP heartbeats from edge servers.
   - Marks an edge unhealthy when no heartbeat arrives for --health-timeout
     seconds (failure detection).
   - HTTP API:
-        GET  /edges       -> healthy edge servers (used by the client both at
-                             the start of a download and after a migration)
-        GET  /file-info    -> NEW: {"size": ..., "sha256": ...} for a file
+        GET  /edges       -> healthy edge servers
         GET  /cache       -> aggregated cache stats from all known edges
         POST /purge       -> body {"file": "<name>"} purges a file everywhere
 
-CHANGES FOR PHASE 2 / CHALLENGE 1:
-  * GET /file-info?filename=<name>
-      The client must know the exact file size (to compute the expected size
-      of every chunk, especially the last one) and the SHA256 of the master
-      copy (to prove the reassembled file is correct). The controller asks
-      the origin server once and then caches the answer.
-  * HEALTH_TIMEOUT became the --health-timeout argument. The default is
-    lowered to 3s so that a failed edge disappears from /edges quickly; this
-    is what dominates the measured recovery_time.
+CHANGES FOR CHALLENGE 3:
+  * None to the coalescing logic - that lives entirely in the edge server.
+    HEALTH_TIMEOUT simply became the --health-timeout argument.
+    The controller still drives POST /purge, which challenge-3 scenario 5
+    exercises while an origin fetch is in flight.
 """
 
 import argparse
@@ -106,50 +100,14 @@ def health_monitor_loop(registry, interval=0.5):
         time.sleep(interval)
 
 
-def build_app(registry, origin_url):
+def build_app(registry):
     app = Flask(__name__)
-    file_info_cache = {}
-    file_info_lock = threading.Lock()
 
     @app.route("/edges", methods=["GET"])
     def edges():
         healthy = registry.healthy_edges()
         log.info(f"EDGE_LIST_REQUEST -> healthy={list(healthy.keys())}")
         return jsonify(healthy)
-
-    @app.route("/file-info", methods=["GET"])
-    def file_info():
-        """NEW IN PHASE 2: authoritative size + checksum of a file.
-
-        The client calls this once, before the first chunk request, and uses
-        the answer for (a) computing expected_size of every chunk and
-        (b) verifying the finished file.
-        """
-        filename = request.args.get("filename")
-        if not filename:
-            return jsonify({"error": "missing 'filename' query parameter"}), 400
-
-        with file_info_lock:
-            cached = file_info_cache.get(filename)
-        if cached:
-            return jsonify(cached)
-
-        try:
-            resp = requests.get(f"{origin_url}/meta/{filename}", timeout=5)
-        except requests.RequestException as exc:
-            log.error(f"Could not reach origin for metadata of '{filename}': {exc}")
-            return jsonify({"error": "origin unreachable"}), 502
-
-        if resp.status_code != 200:
-            log.warning(f"Origin has no metadata for '{filename}' (HTTP {resp.status_code})")
-            return jsonify({"error": "file not found at origin"}), 404
-
-        info = resp.json()
-        with file_info_lock:
-            file_info_cache[filename] = info
-        log.info(f"FILE_INFO file={filename} size={info['size']} "
-                 f"sha256={info['sha256'][:16]}...")
-        return jsonify(info)
 
     @app.route("/cache", methods=["GET"])
     def cache_stats():
@@ -197,21 +155,17 @@ def main():
     parser.add_argument("--http-port", type=int, default=9001)
     parser.add_argument("--edges", nargs="*", default=[],
                         help="Pre-configured edges as name:host:port")
-    parser.add_argument("--origin-host", required=True,
-                        help="Origin host, used to answer /file-info")
-    parser.add_argument("--origin-port", type=int, default=8000)
     parser.add_argument("--health-timeout", type=float, default=3.0,
                         help="Seconds without a heartbeat before an edge is DOWN")
     args = parser.parse_args()
 
     registry = EdgeRegistry(parse_known_edges(args.edges), args.health_timeout)
-    origin_url = f"http://{args.origin_host}:{args.origin_port}"
 
     threading.Thread(target=udp_heartbeat_listener,
                      args=(args.udp_port, registry), daemon=True).start()
     threading.Thread(target=health_monitor_loop, args=(registry,), daemon=True).start()
 
-    app = build_app(registry, origin_url)
+    app = build_app(registry)
     log.info(f"Controller HTTP API starting on port {args.http_port} "
              f"(health_timeout={args.health_timeout}s)")
     app.run(host="0.0.0.0", port=args.http_port, threaded=True)

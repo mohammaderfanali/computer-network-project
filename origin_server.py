@@ -1,27 +1,25 @@
 #!/usr/bin/env python3
 """
-Origin Server  (Phase 2 - Challenge 1)
+Origin Server  (Phase 2 - Challenge 3)
 --------------------------------------
 The origin server holds the master copy of every file. Edge servers
 contact this server (over plain HTTP) whenever they suffer a cache miss.
 
-CHANGES FOR PHASE 2 / CHALLENGE 1:
-  * New endpoint  GET /meta/<filename>  -> {"size": ..., "sha256": ...}
-    The controller uses it to hand the client the authoritative file size
-    and checksum before the download starts.
-  * ensure_sample_files() now also creates a large binary file so that a
-    download is long enough to kill an edge server in the middle of it.
+CHANGES FOR CHALLENGE 3:
+  * --artificial-delay-ms delays every /files response on purpose. Without a
+    slow origin, the leader's fetch finishes before the other concurrent
+    requests arrive and there is nothing left to coalesce.
 
 Usage:
     python3 origin_server.py [--port 8000] [--files-dir ./origin_files]
 """
 
 import argparse
-import hashlib
 import logging
 import os
+import time
 
-from flask import Flask, send_from_directory, abort, jsonify
+from flask import Flask, send_from_directory, abort
 
 logging.basicConfig(
     level=logging.INFO,
@@ -31,10 +29,6 @@ logging.basicConfig(
 log = logging.getLogger("origin")
 
 app = Flask(__name__)
-
-# Cache of computed checksums so we do not re-hash a big file on every call.
-_meta_cache = {}
-
 
 def _safe_path(filename):
     """Resolve <files_dir>/<filename> and refuse to escape the directory."""
@@ -47,7 +41,18 @@ def _safe_path(filename):
 
 @app.route("/files/<path:filename>", methods=["GET"])
 def get_file(filename):
-    """Serve a file to whoever asks (normally an edge server)."""
+    """Serve a file to whoever asks (normally an edge server).
+
+    CHALLENGE 3 TEST HOOK: --artificial-delay-ms makes the origin slow on
+    purpose, so that concurrent cache misses really do overlap in time and the
+    coalescing behaviour becomes observable (and so that the edge->origin
+    timeout path can be exercised).
+    """
+    delay_ms = app.config.get("ARTIFICIAL_DELAY_MS", 0)
+    if delay_ms:
+        log.info(f"ORIGIN_ARTIFICIAL_DELAY file={filename} delay={delay_ms}ms")
+        time.sleep(delay_ms / 1000.0)
+
     file_path = _safe_path(filename)
     if file_path is None or not os.path.isfile(file_path):
         log.warning(f"Requested file not found: {filename}")
@@ -57,46 +62,13 @@ def get_file(filename):
     return send_from_directory(app.config["FILES_DIR"], filename)
 
 
-@app.route("/meta/<path:filename>", methods=["GET"])
-def get_meta(filename):
-    """NEW IN PHASE 2: return size + SHA256 of the master copy of a file.
-
-    The client needs the size to know how many chunks to ask for and how big
-    the last chunk is, and the checksum to verify the assembled file at the
-    end of the download.
-    """
-    file_path = _safe_path(filename)
-    if file_path is None or not os.path.isfile(file_path):
-        log.warning(f"Metadata requested for missing file: {filename}")
-        abort(404)
-
-    mtime = os.path.getmtime(file_path)
-    cached = _meta_cache.get(filename)
-    if cached and cached["mtime"] == mtime:
-        return jsonify({"filename": filename,
-                        "size": cached["size"],
-                        "sha256": cached["sha256"]})
-
-    digest = hashlib.sha256()
-    size = 0
-    with open(file_path, "rb") as f:
-        for block in iter(lambda: f.read(1024 * 1024), b""):
-            digest.update(block)
-            size += len(block)
-
-    meta = {"size": size, "sha256": digest.hexdigest(), "mtime": mtime}
-    _meta_cache[filename] = meta
-    log.info(f"ORIGIN_META file={filename} size={size} sha256={meta['sha256'][:16]}...")
-    return jsonify({"filename": filename, "size": size, "sha256": meta["sha256"]})
-
-
 @app.route("/health", methods=["GET"])
 def health():
     """Simple health-check endpoint (useful for debugging)."""
     return {"status": "ok"}, 200
 
 
-def ensure_sample_files(files_dir, large_mb=8):
+def ensure_sample_files(files_dir):
     """Create sample files if they are missing, so the project can be demoed
     immediately without manual setup."""
     os.makedirs(files_dir, exist_ok=True)
@@ -104,6 +76,7 @@ def ensure_sample_files(files_dir, large_mb=8):
     samples = {
         "A.txt": "This is file A - served from the origin server.\n" * 5,
         "B.txt": "This is file B - served from the origin server.\n" * 5,
+        "C.txt": "This is file C - served from the origin server.\n" * 5,
     }
     for name, content in samples.items():
         path = os.path.join(files_dir, name)
@@ -112,31 +85,24 @@ def ensure_sample_files(files_dir, large_mb=8):
                 f.write(content)
             log.info(f"Created sample file: {name}")
 
-    # NEW IN PHASE 2: a file big enough that the download takes several
-    # seconds, which is what makes "kill the edge mid-download" testable.
-    big = os.path.join(files_dir, "large_file.bin")
-    if not os.path.isfile(big):
-        # Deterministic pseudo-random content (same bytes on every machine).
-        block = bytes((i * 37 + 11) % 256 for i in range(65536))
-        with open(big, "wb") as f:
-            for _ in range(large_mb * 16):  # 16 * 64KiB = 1 MiB per iteration
-                f.write(block)
-        log.info(f"Created large sample file: large_file.bin ({large_mb} MiB)")
-
 
 def main():
     parser = argparse.ArgumentParser(description="Origin server for the CDN project")
     parser.add_argument("--port", type=int, default=8000, help="Port to listen on")
     parser.add_argument("--files-dir", type=str, default="./origin_files",
                         help="Directory that holds the master copies of the files")
-    parser.add_argument("--large-file-mb", type=int, default=8,
-                        help="Size of the auto-generated large_file.bin, in MiB")
+    parser.add_argument("--artificial-delay-ms", type=int, default=0,
+                        help="TEST HOOK (challenge 3): delay every /files "
+                             "response by this many milliseconds")
     args = parser.parse_args()
 
-    ensure_sample_files(args.files_dir, args.large_file_mb)
+    ensure_sample_files(args.files_dir)
     app.config["FILES_DIR"] = os.path.abspath(args.files_dir)
+    app.config["ARTIFICIAL_DELAY_MS"] = args.artificial_delay_ms
 
-    log.info(f"Origin server starting on port {args.port}, serving from {app.config['FILES_DIR']}")
+    log.info(f"Origin server starting on port {args.port}, serving from "
+             f"{app.config['FILES_DIR']} "
+             f"(artificial_delay={args.artificial_delay_ms}ms)")
     app.run(host="0.0.0.0", port=args.port, threaded=True)
 
 
