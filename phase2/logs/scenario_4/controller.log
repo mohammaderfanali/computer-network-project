@@ -1,0 +1,22 @@
+[13:12:50] [CONTROLLER] UDP heartbeat listener bound on port 9000
+[13:12:50] [CONTROLLER] Controller HTTP API starting on port 9001 (health_timeout=3.0s)
+ * Serving Flask app 'controller'
+ * Debug mode: off
+[13:12:50] [CONTROLLER] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:9001
+ * Running on http://10.0.0.10:9001
+[13:12:50] [CONTROLLER] [33mPress CTRL+C to quit[0m
+[13:12:50] [CONTROLLER] EDGE_UP edge=edge3
+[13:12:50] [CONTROLLER] EDGE_UP edge=edge1
+[13:12:50] [CONTROLLER] EDGE_UP edge=edge2
+[13:12:57] [CONTROLLER] FILE_INFO file=large_file.bin size=8388608 sha256=f28704964dadd872...
+[13:12:57] [CONTROLLER] 10.0.0.20 - - [07/Aug/2026 13:12:57] "GET /file-info?filename=large_file.bin HTTP/1.1" 200 -
+[13:12:57] [CONTROLLER] EDGE_LIST_REQUEST -> healthy=['edge1', 'edge2', 'edge3']
+[13:12:57] [CONTROLLER] 10.0.0.20 - - [07/Aug/2026 13:12:57] "GET /edges HTTP/1.1" 200 -
+[13:13:04] [CONTROLLER] EDGE_LIST_REQUEST -> healthy=['edge1', 'edge2', 'edge3']
+[13:13:04] [CONTROLLER] 10.0.0.20 - - [07/Aug/2026 13:13:04] "GET /edges HTTP/1.1" 200 -
+[13:13:06] [CONTROLLER] EDGE_DOWN edge=edge1 (no heartbeat for 3.0s)
+[13:13:09] [CONTROLLER] EDGE_DOWN edge=edge3 (no heartbeat for 3.0s)
+[13:13:26] [CONTROLLER] EDGE_LIST_REQUEST -> healthy=['edge2']
+[13:13:26] [CONTROLLER] 10.0.0.20 - - [07/Aug/2026 13:13:26] "GET /edges HTTP/1.1" 200 -

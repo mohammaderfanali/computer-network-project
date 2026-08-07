@@ -1,0 +1,25 @@
+[
+  {
+    "filename": "large_file.bin",
+    "chunks_ok": 128,
+    "chunks_failed": 2,
+    "retries": 1,
+    "migrations": 1,
+    "recovery_times_s": [
+      5.576252698898315
+    ],
+    "edges_used": [
+      "edge1",
+      "edge2"
+    ],
+    "failure_kinds": {
+      "timeout": 2
+    },
+    "completed": true,
+    "checksum_ok": true,
+    "total_time_s": 35.19540071487427,
+    "error": null,
+    "sha256_expected": "f28704964dadd8720c3d10f1daa5c242bdddf4b257baa08d100ddcee9c726aac",
+    "sha256_actual": "f28704964dadd8720c3d10f1daa5c242bdddf4b257baa08d100ddcee9c726aac"
+  }
+]

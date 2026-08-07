@@ -1,0 +1,248 @@
+[13:12:50] [EDGE:edge2] Edge server 'edge2' starting on 0.0.0.0:8001 (advertised as 10.0.0.3:8001)
+ * Serving Flask app 'edge_server'
+ * Debug mode: off
+[13:12:50] [EDGE:edge2] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.0.0.3:8001
+[13:12:50] [EDGE:edge2] [33mPress CTRL+C to quit[0m
+[13:13:26] [EDGE:edge2] CACHE_MISS file=large_file.bin -> fetching whole file from origin
+[13:13:31] [EDGE:edge2] CACHE_STORE file=large_file.bin size=8388608 fetch_time=5320.9ms
+[13:13:31] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=589824 requested=65536 sent=65536 cache=MISS
+[13:13:31] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:31] "GET /file/large_file.bin?offset=589824&length=65536 HTTP/1.1" 200 -
+[13:13:31] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=655360 requested=65536 sent=65536 cache=HIT
+[13:13:31] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:31] "GET /file/large_file.bin?offset=655360&length=65536 HTTP/1.1" 200 -
+[13:13:31] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=720896 requested=65536 sent=65536 cache=HIT
+[13:13:31] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:31] "GET /file/large_file.bin?offset=720896&length=65536 HTTP/1.1" 200 -
+[13:13:32] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=786432 requested=65536 sent=65536 cache=HIT
+[13:13:32] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:32] "GET /file/large_file.bin?offset=786432&length=65536 HTTP/1.1" 200 -
+[13:13:32] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=851968 requested=65536 sent=65536 cache=HIT
+[13:13:32] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:32] "GET /file/large_file.bin?offset=851968&length=65536 HTTP/1.1" 200 -
+[13:13:32] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=917504 requested=65536 sent=65536 cache=HIT
+[13:13:32] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:32] "GET /file/large_file.bin?offset=917504&length=65536 HTTP/1.1" 200 -
+[13:13:32] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=983040 requested=65536 sent=65536 cache=HIT
+[13:13:32] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:32] "GET /file/large_file.bin?offset=983040&length=65536 HTTP/1.1" 200 -
+[13:13:32] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1048576 requested=65536 sent=65536 cache=HIT
+[13:13:32] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:32] "GET /file/large_file.bin?offset=1048576&length=65536 HTTP/1.1" 200 -
+[13:13:32] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1114112 requested=65536 sent=65536 cache=HIT
+[13:13:32] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:32] "GET /file/large_file.bin?offset=1114112&length=65536 HTTP/1.1" 200 -
+[13:13:32] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1179648 requested=65536 sent=65536 cache=HIT
+[13:13:32] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:32] "GET /file/large_file.bin?offset=1179648&length=65536 HTTP/1.1" 200 -
+[13:13:33] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1245184 requested=65536 sent=65536 cache=HIT
+[13:13:33] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:33] "GET /file/large_file.bin?offset=1245184&length=65536 HTTP/1.1" 200 -
+[13:13:33] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1310720 requested=65536 sent=65536 cache=HIT
+[13:13:33] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:33] "GET /file/large_file.bin?offset=1310720&length=65536 HTTP/1.1" 200 -
+[13:13:33] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1376256 requested=65536 sent=65536 cache=HIT
+[13:13:33] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:33] "GET /file/large_file.bin?offset=1376256&length=65536 HTTP/1.1" 200 -
+[13:13:33] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1441792 requested=65536 sent=65536 cache=HIT
+[13:13:33] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:33] "GET /file/large_file.bin?offset=1441792&length=65536 HTTP/1.1" 200 -
+[13:13:33] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1507328 requested=65536 sent=65536 cache=HIT
+[13:13:33] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:33] "GET /file/large_file.bin?offset=1507328&length=65536 HTTP/1.1" 200 -
+[13:13:33] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1572864 requested=65536 sent=65536 cache=HIT
+[13:13:33] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:33] "GET /file/large_file.bin?offset=1572864&length=65536 HTTP/1.1" 200 -
+[13:13:33] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1638400 requested=65536 sent=65536 cache=HIT
+[13:13:33] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:33] "GET /file/large_file.bin?offset=1638400&length=65536 HTTP/1.1" 200 -
+[13:13:34] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1703936 requested=65536 sent=65536 cache=HIT
+[13:13:34] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:34] "GET /file/large_file.bin?offset=1703936&length=65536 HTTP/1.1" 200 -
+[13:13:34] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1769472 requested=65536 sent=65536 cache=HIT
+[13:13:34] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:34] "GET /file/large_file.bin?offset=1769472&length=65536 HTTP/1.1" 200 -
+[13:13:34] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1835008 requested=65536 sent=65536 cache=HIT
+[13:13:34] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:34] "GET /file/large_file.bin?offset=1835008&length=65536 HTTP/1.1" 200 -
+[13:13:34] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1900544 requested=65536 sent=65536 cache=HIT
+[13:13:34] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:34] "GET /file/large_file.bin?offset=1900544&length=65536 HTTP/1.1" 200 -
+[13:13:34] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=1966080 requested=65536 sent=65536 cache=HIT
+[13:13:34] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:34] "GET /file/large_file.bin?offset=1966080&length=65536 HTTP/1.1" 200 -
+[13:13:34] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2031616 requested=65536 sent=65536 cache=HIT
+[13:13:34] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:34] "GET /file/large_file.bin?offset=2031616&length=65536 HTTP/1.1" 200 -
+[13:13:34] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2097152 requested=65536 sent=65536 cache=HIT
+[13:13:34] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:34] "GET /file/large_file.bin?offset=2097152&length=65536 HTTP/1.1" 200 -
+[13:13:35] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2162688 requested=65536 sent=65536 cache=HIT
+[13:13:35] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:35] "GET /file/large_file.bin?offset=2162688&length=65536 HTTP/1.1" 200 -
+[13:13:35] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2228224 requested=65536 sent=65536 cache=HIT
+[13:13:35] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:35] "GET /file/large_file.bin?offset=2228224&length=65536 HTTP/1.1" 200 -
+[13:13:35] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2293760 requested=65536 sent=65536 cache=HIT
+[13:13:35] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:35] "GET /file/large_file.bin?offset=2293760&length=65536 HTTP/1.1" 200 -
+[13:13:35] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2359296 requested=65536 sent=65536 cache=HIT
+[13:13:35] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:35] "GET /file/large_file.bin?offset=2359296&length=65536 HTTP/1.1" 200 -
+[13:13:35] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2424832 requested=65536 sent=65536 cache=HIT
+[13:13:35] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:35] "GET /file/large_file.bin?offset=2424832&length=65536 HTTP/1.1" 200 -
+[13:13:35] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2490368 requested=65536 sent=65536 cache=HIT
+[13:13:35] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:35] "GET /file/large_file.bin?offset=2490368&length=65536 HTTP/1.1" 200 -
+[13:13:35] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2555904 requested=65536 sent=65536 cache=HIT
+[13:13:35] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:35] "GET /file/large_file.bin?offset=2555904&length=65536 HTTP/1.1" 200 -
+[13:13:36] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2621440 requested=65536 sent=65536 cache=HIT
+[13:13:36] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:36] "GET /file/large_file.bin?offset=2621440&length=65536 HTTP/1.1" 200 -
+[13:13:36] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2686976 requested=65536 sent=65536 cache=HIT
+[13:13:36] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:36] "GET /file/large_file.bin?offset=2686976&length=65536 HTTP/1.1" 200 -
+[13:13:36] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2752512 requested=65536 sent=65536 cache=HIT
+[13:13:36] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:36] "GET /file/large_file.bin?offset=2752512&length=65536 HTTP/1.1" 200 -
+[13:13:36] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2818048 requested=65536 sent=65536 cache=HIT
+[13:13:36] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:36] "GET /file/large_file.bin?offset=2818048&length=65536 HTTP/1.1" 200 -
+[13:13:36] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2883584 requested=65536 sent=65536 cache=HIT
+[13:13:36] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:36] "GET /file/large_file.bin?offset=2883584&length=65536 HTTP/1.1" 200 -
+[13:13:36] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=2949120 requested=65536 sent=65536 cache=HIT
+[13:13:36] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:36] "GET /file/large_file.bin?offset=2949120&length=65536 HTTP/1.1" 200 -
+[13:13:36] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3014656 requested=65536 sent=65536 cache=HIT
+[13:13:36] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:36] "GET /file/large_file.bin?offset=3014656&length=65536 HTTP/1.1" 200 -
+[13:13:36] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3080192 requested=65536 sent=65536 cache=HIT
+[13:13:36] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:36] "GET /file/large_file.bin?offset=3080192&length=65536 HTTP/1.1" 200 -
+[13:13:37] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3145728 requested=65536 sent=65536 cache=HIT
+[13:13:37] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:37] "GET /file/large_file.bin?offset=3145728&length=65536 HTTP/1.1" 200 -
+[13:13:37] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3211264 requested=65536 sent=65536 cache=HIT
+[13:13:37] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:37] "GET /file/large_file.bin?offset=3211264&length=65536 HTTP/1.1" 200 -
+[13:13:37] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3276800 requested=65536 sent=65536 cache=HIT
+[13:13:37] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:37] "GET /file/large_file.bin?offset=3276800&length=65536 HTTP/1.1" 200 -
+[13:13:37] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3342336 requested=65536 sent=65536 cache=HIT
+[13:13:37] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:37] "GET /file/large_file.bin?offset=3342336&length=65536 HTTP/1.1" 200 -
+[13:13:37] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3407872 requested=65536 sent=65536 cache=HIT
+[13:13:37] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:37] "GET /file/large_file.bin?offset=3407872&length=65536 HTTP/1.1" 200 -
+[13:13:37] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3473408 requested=65536 sent=65536 cache=HIT
+[13:13:37] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:37] "GET /file/large_file.bin?offset=3473408&length=65536 HTTP/1.1" 200 -
+[13:13:37] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3538944 requested=65536 sent=65536 cache=HIT
+[13:13:37] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:37] "GET /file/large_file.bin?offset=3538944&length=65536 HTTP/1.1" 200 -
+[13:13:38] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3604480 requested=65536 sent=65536 cache=HIT
+[13:13:38] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:38] "GET /file/large_file.bin?offset=3604480&length=65536 HTTP/1.1" 200 -
+[13:13:38] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3670016 requested=65536 sent=65536 cache=HIT
+[13:13:38] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:38] "GET /file/large_file.bin?offset=3670016&length=65536 HTTP/1.1" 200 -
+[13:13:38] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3735552 requested=65536 sent=65536 cache=HIT
+[13:13:38] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:38] "GET /file/large_file.bin?offset=3735552&length=65536 HTTP/1.1" 200 -
+[13:13:38] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3801088 requested=65536 sent=65536 cache=HIT
+[13:13:38] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:38] "GET /file/large_file.bin?offset=3801088&length=65536 HTTP/1.1" 200 -
+[13:13:38] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3866624 requested=65536 sent=65536 cache=HIT
+[13:13:38] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:38] "GET /file/large_file.bin?offset=3866624&length=65536 HTTP/1.1" 200 -
+[13:13:38] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3932160 requested=65536 sent=65536 cache=HIT
+[13:13:38] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:38] "GET /file/large_file.bin?offset=3932160&length=65536 HTTP/1.1" 200 -
+[13:13:38] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=3997696 requested=65536 sent=65536 cache=HIT
+[13:13:38] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:38] "GET /file/large_file.bin?offset=3997696&length=65536 HTTP/1.1" 200 -
+[13:13:39] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4063232 requested=65536 sent=65536 cache=HIT
+[13:13:39] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:39] "GET /file/large_file.bin?offset=4063232&length=65536 HTTP/1.1" 200 -
+[13:13:39] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4128768 requested=65536 sent=65536 cache=HIT
+[13:13:39] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:39] "GET /file/large_file.bin?offset=4128768&length=65536 HTTP/1.1" 200 -
+[13:13:39] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4194304 requested=65536 sent=65536 cache=HIT
+[13:13:39] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:39] "GET /file/large_file.bin?offset=4194304&length=65536 HTTP/1.1" 200 -
+[13:13:39] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4259840 requested=65536 sent=65536 cache=HIT
+[13:13:39] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:39] "GET /file/large_file.bin?offset=4259840&length=65536 HTTP/1.1" 200 -
+[13:13:39] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4325376 requested=65536 sent=65536 cache=HIT
+[13:13:39] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:39] "GET /file/large_file.bin?offset=4325376&length=65536 HTTP/1.1" 200 -
+[13:13:39] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4390912 requested=65536 sent=65536 cache=HIT
+[13:13:39] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:39] "GET /file/large_file.bin?offset=4390912&length=65536 HTTP/1.1" 200 -
+[13:13:39] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4456448 requested=65536 sent=65536 cache=HIT
+[13:13:39] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:39] "GET /file/large_file.bin?offset=4456448&length=65536 HTTP/1.1" 200 -
+[13:13:39] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4521984 requested=65536 sent=65536 cache=HIT
+[13:13:39] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:39] "GET /file/large_file.bin?offset=4521984&length=65536 HTTP/1.1" 200 -
+[13:13:40] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4587520 requested=65536 sent=65536 cache=HIT
+[13:13:40] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:40] "GET /file/large_file.bin?offset=4587520&length=65536 HTTP/1.1" 200 -
+[13:13:40] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4653056 requested=65536 sent=65536 cache=HIT
+[13:13:40] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:40] "GET /file/large_file.bin?offset=4653056&length=65536 HTTP/1.1" 200 -
+[13:13:40] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4718592 requested=65536 sent=65536 cache=HIT
+[13:13:40] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:40] "GET /file/large_file.bin?offset=4718592&length=65536 HTTP/1.1" 200 -
+[13:13:40] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4784128 requested=65536 sent=65536 cache=HIT
+[13:13:40] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:40] "GET /file/large_file.bin?offset=4784128&length=65536 HTTP/1.1" 200 -
+[13:13:40] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4849664 requested=65536 sent=65536 cache=HIT
+[13:13:40] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:40] "GET /file/large_file.bin?offset=4849664&length=65536 HTTP/1.1" 200 -
+[13:13:40] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4915200 requested=65536 sent=65536 cache=HIT
+[13:13:40] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:40] "GET /file/large_file.bin?offset=4915200&length=65536 HTTP/1.1" 200 -
+[13:13:40] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=4980736 requested=65536 sent=65536 cache=HIT
+[13:13:40] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:40] "GET /file/large_file.bin?offset=4980736&length=65536 HTTP/1.1" 200 -
+[13:13:41] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5046272 requested=65536 sent=65536 cache=HIT
+[13:13:41] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:41] "GET /file/large_file.bin?offset=5046272&length=65536 HTTP/1.1" 200 -
+[13:13:41] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5111808 requested=65536 sent=65536 cache=HIT
+[13:13:41] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:41] "GET /file/large_file.bin?offset=5111808&length=65536 HTTP/1.1" 200 -
+[13:13:41] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5177344 requested=65536 sent=65536 cache=HIT
+[13:13:41] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:41] "GET /file/large_file.bin?offset=5177344&length=65536 HTTP/1.1" 200 -
+[13:13:41] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5242880 requested=65536 sent=65536 cache=HIT
+[13:13:41] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:41] "GET /file/large_file.bin?offset=5242880&length=65536 HTTP/1.1" 200 -
+[13:13:41] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5308416 requested=65536 sent=65536 cache=HIT
+[13:13:41] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:41] "GET /file/large_file.bin?offset=5308416&length=65536 HTTP/1.1" 200 -
+[13:13:41] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5373952 requested=65536 sent=65536 cache=HIT
+[13:13:41] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:41] "GET /file/large_file.bin?offset=5373952&length=65536 HTTP/1.1" 200 -
+[13:13:41] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5439488 requested=65536 sent=65536 cache=HIT
+[13:13:41] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:41] "GET /file/large_file.bin?offset=5439488&length=65536 HTTP/1.1" 200 -
+[13:13:42] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5505024 requested=65536 sent=65536 cache=HIT
+[13:13:42] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:42] "GET /file/large_file.bin?offset=5505024&length=65536 HTTP/1.1" 200 -
+[13:13:42] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5570560 requested=65536 sent=65536 cache=HIT
+[13:13:42] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:42] "GET /file/large_file.bin?offset=5570560&length=65536 HTTP/1.1" 200 -
+[13:13:42] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5636096 requested=65536 sent=65536 cache=HIT
+[13:13:42] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:42] "GET /file/large_file.bin?offset=5636096&length=65536 HTTP/1.1" 200 -
+[13:13:42] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5701632 requested=65536 sent=65536 cache=HIT
+[13:13:42] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:42] "GET /file/large_file.bin?offset=5701632&length=65536 HTTP/1.1" 200 -
+[13:13:42] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5767168 requested=65536 sent=65536 cache=HIT
+[13:13:42] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:42] "GET /file/large_file.bin?offset=5767168&length=65536 HTTP/1.1" 200 -
+[13:13:42] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5832704 requested=65536 sent=65536 cache=HIT
+[13:13:42] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:42] "GET /file/large_file.bin?offset=5832704&length=65536 HTTP/1.1" 200 -
+[13:13:42] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5898240 requested=65536 sent=65536 cache=HIT
+[13:13:42] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:42] "GET /file/large_file.bin?offset=5898240&length=65536 HTTP/1.1" 200 -
+[13:13:43] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=5963776 requested=65536 sent=65536 cache=HIT
+[13:13:43] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:43] "GET /file/large_file.bin?offset=5963776&length=65536 HTTP/1.1" 200 -
+[13:13:43] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6029312 requested=65536 sent=65536 cache=HIT
+[13:13:43] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:43] "GET /file/large_file.bin?offset=6029312&length=65536 HTTP/1.1" 200 -
+[13:13:43] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6094848 requested=65536 sent=65536 cache=HIT
+[13:13:43] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:43] "GET /file/large_file.bin?offset=6094848&length=65536 HTTP/1.1" 200 -
+[13:13:43] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6160384 requested=65536 sent=65536 cache=HIT
+[13:13:43] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:43] "GET /file/large_file.bin?offset=6160384&length=65536 HTTP/1.1" 200 -
+[13:13:43] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6225920 requested=65536 sent=65536 cache=HIT
+[13:13:43] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:43] "GET /file/large_file.bin?offset=6225920&length=65536 HTTP/1.1" 200 -
+[13:13:43] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6291456 requested=65536 sent=65536 cache=HIT
+[13:13:43] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:43] "GET /file/large_file.bin?offset=6291456&length=65536 HTTP/1.1" 200 -
+[13:13:43] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6356992 requested=65536 sent=65536 cache=HIT
+[13:13:43] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:43] "GET /file/large_file.bin?offset=6356992&length=65536 HTTP/1.1" 200 -
+[13:13:44] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6422528 requested=65536 sent=65536 cache=HIT
+[13:13:44] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:44] "GET /file/large_file.bin?offset=6422528&length=65536 HTTP/1.1" 200 -
+[13:13:44] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6488064 requested=65536 sent=65536 cache=HIT
+[13:13:44] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:44] "GET /file/large_file.bin?offset=6488064&length=65536 HTTP/1.1" 200 -
+[13:13:44] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6553600 requested=65536 sent=65536 cache=HIT
+[13:13:44] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:44] "GET /file/large_file.bin?offset=6553600&length=65536 HTTP/1.1" 200 -
+[13:13:44] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6619136 requested=65536 sent=65536 cache=HIT
+[13:13:44] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:44] "GET /file/large_file.bin?offset=6619136&length=65536 HTTP/1.1" 200 -
+[13:13:44] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6684672 requested=65536 sent=65536 cache=HIT
+[13:13:44] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:44] "GET /file/large_file.bin?offset=6684672&length=65536 HTTP/1.1" 200 -
+[13:13:44] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6750208 requested=65536 sent=65536 cache=HIT
+[13:13:44] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:44] "GET /file/large_file.bin?offset=6750208&length=65536 HTTP/1.1" 200 -
+[13:13:44] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6815744 requested=65536 sent=65536 cache=HIT
+[13:13:44] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:44] "GET /file/large_file.bin?offset=6815744&length=65536 HTTP/1.1" 200 -
+[13:13:44] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6881280 requested=65536 sent=65536 cache=HIT
+[13:13:44] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:44] "GET /file/large_file.bin?offset=6881280&length=65536 HTTP/1.1" 200 -
+[13:13:45] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=6946816 requested=65536 sent=65536 cache=HIT
+[13:13:45] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:45] "GET /file/large_file.bin?offset=6946816&length=65536 HTTP/1.1" 200 -
+[13:13:45] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7012352 requested=65536 sent=65536 cache=HIT
+[13:13:45] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:45] "GET /file/large_file.bin?offset=7012352&length=65536 HTTP/1.1" 200 -
+[13:13:45] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7077888 requested=65536 sent=65536 cache=HIT
+[13:13:45] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:45] "GET /file/large_file.bin?offset=7077888&length=65536 HTTP/1.1" 200 -
+[13:13:45] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7143424 requested=65536 sent=65536 cache=HIT
+[13:13:45] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:45] "GET /file/large_file.bin?offset=7143424&length=65536 HTTP/1.1" 200 -
+[13:13:45] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7208960 requested=65536 sent=65536 cache=HIT
+[13:13:45] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:45] "GET /file/large_file.bin?offset=7208960&length=65536 HTTP/1.1" 200 -
+[13:13:45] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7274496 requested=65536 sent=65536 cache=HIT
+[13:13:45] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:45] "GET /file/large_file.bin?offset=7274496&length=65536 HTTP/1.1" 200 -
+[13:13:45] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7340032 requested=65536 sent=65536 cache=HIT
+[13:13:45] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:45] "GET /file/large_file.bin?offset=7340032&length=65536 HTTP/1.1" 200 -
+[13:13:46] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7405568 requested=65536 sent=65536 cache=HIT
+[13:13:46] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:46] "GET /file/large_file.bin?offset=7405568&length=65536 HTTP/1.1" 200 -
+[13:13:46] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7471104 requested=65536 sent=65536 cache=HIT
+[13:13:46] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:46] "GET /file/large_file.bin?offset=7471104&length=65536 HTTP/1.1" 200 -
+[13:13:46] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7536640 requested=65536 sent=65536 cache=HIT
+[13:13:46] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:46] "GET /file/large_file.bin?offset=7536640&length=65536 HTTP/1.1" 200 -
+[13:13:46] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7602176 requested=65536 sent=65536 cache=HIT
+[13:13:46] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:46] "GET /file/large_file.bin?offset=7602176&length=65536 HTTP/1.1" 200 -
+[13:13:46] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7667712 requested=65536 sent=65536 cache=HIT
+[13:13:46] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:46] "GET /file/large_file.bin?offset=7667712&length=65536 HTTP/1.1" 200 -
+[13:13:46] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7733248 requested=65536 sent=65536 cache=HIT
+[13:13:46] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:46] "GET /file/large_file.bin?offset=7733248&length=65536 HTTP/1.1" 200 -
+[13:13:46] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7798784 requested=65536 sent=65536 cache=HIT
+[13:13:46] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:46] "GET /file/large_file.bin?offset=7798784&length=65536 HTTP/1.1" 200 -
+[13:13:47] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7864320 requested=65536 sent=65536 cache=HIT
+[13:13:47] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:47] "GET /file/large_file.bin?offset=7864320&length=65536 HTTP/1.1" 200 -
+[13:13:47] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7929856 requested=65536 sent=65536 cache=HIT
+[13:13:47] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:47] "GET /file/large_file.bin?offset=7929856&length=65536 HTTP/1.1" 200 -
+[13:13:47] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=7995392 requested=65536 sent=65536 cache=HIT
+[13:13:47] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:47] "GET /file/large_file.bin?offset=7995392&length=65536 HTTP/1.1" 200 -
+[13:13:47] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=8060928 requested=65536 sent=65536 cache=HIT
+[13:13:47] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:47] "GET /file/large_file.bin?offset=8060928&length=65536 HTTP/1.1" 200 -
+[13:13:47] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=8126464 requested=65536 sent=65536 cache=HIT
+[13:13:47] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:47] "GET /file/large_file.bin?offset=8126464&length=65536 HTTP/1.1" 200 -
+[13:13:47] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=8192000 requested=65536 sent=65536 cache=HIT
+[13:13:47] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:47] "GET /file/large_file.bin?offset=8192000&length=65536 HTTP/1.1" 200 -
+[13:13:47] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=8257536 requested=65536 sent=65536 cache=HIT
+[13:13:47] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:47] "GET /file/large_file.bin?offset=8257536&length=65536 HTTP/1.1" 200 -
+[13:13:47] [EDGE:edge2] CHUNK_SERVED file=large_file.bin offset=8323072 requested=65536 sent=65536 cache=HIT
+[13:13:47] [EDGE:edge2] 10.0.0.20 - - [07/Aug/2026 13:13:47] "GET /file/large_file.bin?offset=8323072&length=65536 HTTP/1.1" 200 -

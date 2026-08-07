@@ -1,0 +1,67 @@
+[12:58:07] [EDGE:edge1] Edge server 'edge1' starting on 0.0.0.0:8001 (advertised as 10.0.0.2:8001)
+ * Serving Flask app 'edge_server'
+ * Debug mode: off
+[12:58:07] [EDGE:edge1] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8001
+ * Running on http://10.0.0.2:8001
+[12:58:07] [EDGE:edge1] [33mPress CTRL+C to quit[0m
+[12:58:13] [EDGE:edge1] CACHE_MISS file=large_file.bin -> fetching whole file from origin
+[12:58:18] [EDGE:edge1] CACHE_STORE file=large_file.bin size=8388608 fetch_time=5329.9ms
+[12:58:18] [EDGE:edge1] FULL_FILE_SERVED file=large_file.bin size=8388608 cache=MISS
+[12:58:18] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:18] "GET /file/large_file.bin HTTP/1.1" 200 -
+[12:58:22] [EDGE:edge1] 10.0.0.10 - - [07/Aug/2026 12:58:22] "GET /stats HTTP/1.1" 200 -
+[12:58:24] [EDGE:edge1] CHUNK_SERVED file=large_file.bin offset=0 requested=65536 sent=65536 cache=HIT
+[12:58:24] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:24] "GET /file/large_file.bin?offset=0&length=65536 HTTP/1.1" 200 -
+[12:58:24] [EDGE:edge1] CHUNK_SERVED file=large_file.bin offset=65536 requested=65536 sent=65536 cache=HIT
+[12:58:24] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:24] "GET /file/large_file.bin?offset=65536&length=65536 HTTP/1.1" 200 -
+[12:58:24] [EDGE:edge1] CHUNK_SERVED file=large_file.bin offset=131072 requested=65536 sent=65536 cache=HIT
+[12:58:24] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:24] "GET /file/large_file.bin?offset=131072&length=65536 HTTP/1.1" 200 -
+[12:58:24] [EDGE:edge1] CHUNK_SERVED file=large_file.bin offset=196608 requested=65536 sent=65536 cache=HIT
+[12:58:24] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:24] "GET /file/large_file.bin?offset=196608&length=65536 HTTP/1.1" 200 -
+[12:58:24] [EDGE:edge1] CHUNK_SERVED file=large_file.bin offset=262144 requested=65536 sent=65536 cache=HIT
+[12:58:24] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:24] "GET /file/large_file.bin?offset=262144&length=65536 HTTP/1.1" 200 -
+[12:58:24] [EDGE:edge1] CHUNK_SERVED file=large_file.bin offset=327680 requested=65536 sent=65536 cache=HIT
+[12:58:24] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:24] "GET /file/large_file.bin?offset=327680&length=65536 HTTP/1.1" 200 -
+[12:58:24] [EDGE:edge1] CHUNK_SERVED file=large_file.bin offset=393216 requested=65536 sent=65536 cache=HIT
+[12:58:24] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:24] "GET /file/large_file.bin?offset=393216&length=65536 HTTP/1.1" 200 -
+[12:58:25] [EDGE:edge1] CHUNK_SERVED file=large_file.bin offset=458752 requested=65536 sent=65536 cache=HIT
+[12:58:25] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:25] "GET /file/large_file.bin?offset=458752&length=65536 HTTP/1.1" 200 -
+[12:58:25] [EDGE:edge1] CHUNK_SERVED file=large_file.bin offset=524288 requested=65536 sent=65536 cache=HIT
+[12:58:25] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:25] "GET /file/large_file.bin?offset=524288&length=65536 HTTP/1.1" 200 -
+[12:58:25] [EDGE:edge1] CHUNK_SERVED file=large_file.bin offset=589824 requested=65536 sent=65536 cache=HIT
+[12:58:25] [EDGE:edge1] 10.0.0.20 - - [07/Aug/2026 12:58:25] "GET /file/large_file.bin?offset=589824&length=65536 HTTP/1.1" 200 -
+[12:58:26] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:27] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:28] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:29] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:30] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:31] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:32] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:33] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:34] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:35] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:36] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:37] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:38] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:39] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:40] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:41] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:42] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:43] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:44] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:45] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:46] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:47] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:48] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:49] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:50] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:51] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:52] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:53] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:54] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:55] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:56] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:57] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:58] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
+[12:58:59] [EDGE:edge1] Failed to send heartbeat: [Errno 101] Network is unreachable
