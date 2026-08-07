@@ -1,0 +1,17 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Project Logs and Metrics
+logs/
+*.log
+metrics.json
+scenario_*/
+
+# Generated large files & Downloads
+origin_files/
+*.bin
+received*
