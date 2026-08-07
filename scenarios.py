@@ -15,12 +15,15 @@ Usage (as root):
     sudo python3 scenarios.py --scenario all
 
 Add --cli to drop into the Mininet CLI after the scenario finishes.
-Use --concurrency to change the burst size (scenario 1 and 6).
+Use --concurrency to change 
+the burst size (scenario 1 and 6).
 """
 
 import argparse
 import os
 import time
+import shutil  # اضافه شود
+import glob
 
 from mininet.log import setLogLevel
 
@@ -238,15 +241,26 @@ def main():
                 from mininet.cli import CLI
                 CLI(net)
         finally:
-            for edge in ("edge1", "edge2", "edge3"):
-                src = os.path.join(LOG_DIR, f"{edge}.log")
-                dst = os.path.join(LOG_DIR, f"c3_s{name}_{edge}.log")
-                if os.path.exists(src):
-                    os.replace(src, dst)
+            # ۱. متوقف کردن شبکه و سرورها
             net.stop()
             os.system("pkill -f edge_server.py; pkill -f controller.py; "
                       "pkill -f origin_server.py")
             time.sleep(1)
+
+            scenario_dir = os.path.join(LOG_DIR, f"scenario_{name}")
+            os.makedirs(scenario_dir, exist_ok=True)
+
+            for file_path in glob.glob(os.path.join(LOG_DIR, "c3_*")):
+                file_name = os.path.basename(file_path)
+                shutil.move(file_path, os.path.join(scenario_dir, file_name))
+
+            for edge in ("edge1", "edge2", "edge3"):
+                src = os.path.join(LOG_DIR, f"{edge}.log")
+                if os.path.exists(src):
+                    dst = os.path.join(scenario_dir, f"{edge}.log")
+                    shutil.move(src, dst)
+            
+            print(f"[scenario] All logs for scenario {name} moved to {scenario_dir}/")
 
 
 if __name__ == "__main__":
