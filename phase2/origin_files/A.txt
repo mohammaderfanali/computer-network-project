@@ -1,5 +1,0 @@
-This is file A - served from the origin server.
-This is file A - served from the origin server.
-This is file A - served from the origin server.
-This is file A - served from the origin server.
-This is file A - served from the origin server.
